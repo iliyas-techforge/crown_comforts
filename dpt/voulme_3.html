@@ -161,12 +161,14 @@
                 <div className="min-h-screen bg-gray-50">
                     {/* Header */}
                     <div className="luxury-gradient shadow-lg sticky top-0 z-10">
-                        <div className="max-w-6xl mx-auto px-4 py-6">
-                            <h1 className="text-3xl font-bold text-white text-center mb-2">
-                                👑 Crown Comfort
-                            </h1>
-                            <p className="text-blue-100 text-center text-sm">Premium Curtain Collection</p>
+                        <div className="max-w-7xl mx-auto flex items-center justify-center h-20">
+                            <img
+                            src="assets/logo.png"
+                            alt="Crown Comfort Logo"
+                            className="h-12 object-contain"
+                            />
                         </div>
+                        <p className="text-blue-100 text-center text-sm tracking-wide">Mattresses, Curtains, Sofa, Upholstry</p>
                     </div>
 
                     {/* Collection Tabs */}
@@ -218,10 +220,10 @@
                                                         <tr className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
                                                             <td className="px-4 py-3 font-semibold text-gray-900">{item.quality}</td>
                                                             <td className="px-4 py-3 text-gray-700">{item.hsnCode}</td>
-                                                            <td className="px-4 py-3 text-center text-gray-700">{item.gstPercent}</td>
-                                                            <td className="px-4 py-3 text-right text-gray-700">{item.rrp}</td>
+                                                            <td className="px-4 py-3 text-center text-gray-700">{(item.gstPercent * 100).toFixed(0)}</td>
+                                                            <td className="px-4 py-3 text-right text-gray-700">{Number(item.rrp).toFixed(2)}</td>
                                                             <td className="px-4 py-3 text-right text-gray-700">{item.gstAmount}</td>
-                                                            <td className="px-4 py-3 text-right font-semibold text-gray-900">{item.total}</td>
+                                                            <td className="px-4 py-3 text-right font-semibold text-gray-900">{Number(item.total).toFixed(2)}</td>
                                                         </tr>
                                                         {item.products.length > 0 && (
                                                             <tr className={index % 2 === 0 ? 'bg-gray-50' : 'bg-white'}>
@@ -241,10 +243,22 @@
                     </div>
 
                     {/* Footer */}
-                    <div className="bg-white border-t mt-12 py-6">
+                    <div className="bg-white border-t border-gray-200 mt-12 py-6">
                         <div className="max-w-6xl mx-auto px-4 text-center">
-                            <p className="text-gray-600 text-sm">
-                                © 2025-26 - <span className="font-semibold">Crown Comfort</span> All Rights Reserved.
+                            <p className="text-gray-500 text-xs sm:text-sm">
+                            © 2025–26 <span className="font-medium text-gray-700">Crown Comfort</span>. All rights reserved.
+                            <span className="mx-2 text-gray-400">|</span>
+                            <span className="text-gray-500">
+                                Powered by{" "}
+                                <a
+                                href="https://synvaan.com/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-gray-600 hover:text-gray-900 transition-colors duration-200 underline-offset-2 hover:underline"
+                                >
+                                Synvaan
+                                </a>
+                            </span>
                             </p>
                         </div>
                     </div>
